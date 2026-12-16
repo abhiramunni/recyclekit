@@ -109,3 +109,50 @@ footer{color:var(--slate);text-align:center;padding:30px 5vw;border-top:1px soli
 </div>
 <header>
 <div class="logo">Recycle<span>Kit</span></div>
+<nav><a href="#sort">Sort Line</a><a href="#lookup">Item Lookup</a><a href="#audit">Home Audit</a><a href="#compost">Compost</a><a href="#guides">Guides</a></nav>
+</header>
+<div class="wrap">
+<div class="hero">
+<img class="heroImg" src="recyclekit-hero.webp" alt="Three colour-coded bins in a warm morning kitchen" onerror="this.style.display='none'">
+<div class="shade"></div>
+<div class="heroText">
+<div class="eyebrow">For every Indian home</div>
+<h1>Which bin does it go in?</h1>
+<p style="line-height:1.6">Banana peel, dead battery, greasy pizza box, old phone — RecycleKit answers in three seconds, then trains the whole house with a sorting game.</p>
+<button class="btn" id="heroPlay">Play the Sort Line</button>
+<button class="btn ghost" id="heroLookup">Look up an item</button>
+</div>
+</div>
+<div class="stats">
+<div class="stat"><b id="statItems">36</b><span>items explained</span></div>
+<div class="stat"><b>5</b><span>bins, made simple</span></div>
+<div class="stat"><b id="statBest">—</b><span>your best Sort Line score</span></div>
+<div class="stat"><b id="statAudit">0%</b><span>home audit score</span></div>
+</div>
+
+<section id="sort">
+<div class="secHead">
+<div class="eyebrow">The Sort Line</div>
+<h2>Items are coming down the belt. Bin them right.</h2>
+<p>Twelve everyday items, five bins. Tap the bin you think is right — every answer explains why, so kids and parents learn together. No timer, no pressure.</p>
+</div>
+<div class="belt">
+<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">
+<b id="roundLabel">Round 1 of 12</b><span>Score <b id="scoreLabel">0</b> · Streak <b id="streakLabel">0</b></span>
+</div>
+<div class="beltTrack"></div>
+<div class="itemCard" id="itemCard">
+<div class="glyph" id="itemGlyph">◐</div>
+<h3 id="itemName">Loading…</h3>
+<p class="muted" id="itemHint"></p>
+</div>
+<div class="binRow" id="binRow"></div>
+<div class="feedback" id="feedback">Pick a bin to start sorting.</div>
+<div class="progress"><i id="gameProgress" style="width:0%"></i></div>
+<div style="text-align:center;margin-top:18px">
+<button class="btn small" id="nextBtn" style="display:none">Next item</button>
+<button class="btn ghost small" id="restartBtn">Restart game</button>
+</div>
+</div>
+</section>
+
