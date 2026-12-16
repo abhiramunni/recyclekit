@@ -213,3 +213,59 @@ footer{color:var(--slate);text-align:center;padding:30px 5vw;border-top:1px soli
 <input type="range" id="people" min="1" max="10" value="4">
 <label class="lab" for="cooking">Home cooking</label>
 <select id="cooking">
+<option value="0.7">Light — mostly eating out</option>
+<option value="1" selected>Regular — most meals at home</option>
+<option value="1.35">Heavy — big family kitchen</option>
+</select>
+<label class="lab" for="space">Space you have</label>
+<select id="space">
+<option value="balcony" selected>Balcony corner</option>
+<option value="utility">Utility / wash area</option>
+<option value="garden">Garden or terrace</option>
+</select>
+</div>
+<div class="card">
+<h3>Your plan</h3>
+<p class="muted" id="compostOut"></p>
+<div class="stats" style="grid-template-columns:1fr 1fr;margin:0">
+<div class="stat"><b id="cWet">—</b><span>wet waste per day</span></div>
+<div class="stat"><b id="cBin">—</b><span>suggested bin size</span></div>
+<div class="stat"><b id="cBrown">—</b><span>dry leaves / cocopeat per week</span></div>
+<div class="stat"><b id="cReady">—</b><span>first compost ready</span></div>
+</div>
+<p class="muted">Estimates only — your scraps vary. Rule of thumb: equal handfuls of wet scraps (greens) and dry material (browns), keep it as damp as a wrung-out sponge.</p>
+</div>
+</div>
+</section>
+
+<section id="challenge">
+<div class="secHead">
+<div class="eyebrow">7-Day Challenge</div>
+<h2>One small sorting habit a day.</h2>
+<p>Tick each day as you finish it. A week from now, sorting will feel automatic.</p>
+</div>
+<div class="card"><div id="challengeList"></div></div>
+</section>
+
+<section id="guides">
+<div class="secHead">
+<div class="eyebrow">Plain-Language Guides</div>
+<h2>The confusing ones, explained.</h2>
+</div>
+<div id="guideList"></div>
+</section>
+
+<div class="card" style="text-align:center">
+<h3>Start fresh</h3>
+<p class="muted">Everything lives only on this device. No account, no server, nothing leaves your phone.</p>
+<button class="btn small" id="eraseBtn">Erase my saved data</button>
+</div>
+</div>
+<footer>
+RecycleKit — sort it right, in three seconds.<br>
+Bin colours and collection rules vary by city and society. When in doubt, follow your municipal or apartment guidance first.
+</footer>
+<div class="coach hide" id="coach">
+<b id="coachTitle"></b>
+<p id="coachText" style="line-height:1.55;color:#e8d9bd"></p>
+<button class="btn small" id="coachBtn">Next</button>
