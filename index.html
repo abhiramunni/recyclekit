@@ -499,3 +499,54 @@ function renderCompost(){
  $("cBrown").textContent=brown+" kg";
  $("cReady").textContent=ready;
  var where=space==="balcony"?"A lidded "+binL+" L bin fits a balcony corner; keep it shaded.":(space==="utility"?"A "+binL+" L bin in the utility area keeps smells away from living spaces.":"With garden space, two "+binL+" L bins in rotation work beautifully — one filling, one maturing.");
+ $("compostOut").textContent="For "+people+" people, expect about "+wet.toFixed(1)+" kg of wet scraps a day. "+where;
+}
+var COACH=[
+["Welcome to RecycleKit","Five bins, zero confusion. Wet, Dry, Hazardous, E-waste and Reject — that is the whole system."],
+["Play the Sort Line","Twelve items come down the belt. Every answer explains why, so the whole house learns in two minutes."],
+["Audit your home","Tick what is already true, see your score, and take the 7-day challenge. Everything saves on this device only."]
+];
+var coachStep=0;
+function showCoach(){
+ if(coachStep>=COACH.length){$("coach").classList.add("hide");state.seen=true;save();return;}
+ $("coach").classList.remove("hide");
+ $("coachTitle").textContent=COACH[coachStep][0];
+ $("coachText").textContent=COACH[coachStep][1];
+ $("coachBtn").textContent=coachStep===COACH.length-1?"Start sorting":"Next";
+}
+function init(){
+ buildBins();buildChips();renderLookup();renderAudit();renderChallenge();renderGuides();renderCompost();
+ $("statItems").textContent=ITEMS.length;
+ $("statBest").textContent=state.best||"—";
+ startGame();
+ $("nextBtn").addEventListener("click",nextItem);
+ $("restartBtn").addEventListener("click",startGame);
+ $("search").addEventListener("input",renderLookup);
+ $("people").addEventListener("input",renderCompost);
+ $("cooking").addEventListener("change",renderCompost);
+ $("space").addEventListener("change",renderCompost);
+ $("heroPlay").addEventListener("click",function(){document.getElementById("sort").scrollIntoView({behavior:"smooth"});});
+ $("heroLookup").addEventListener("click",function(){document.getElementById("lookup").scrollIntoView({behavior:"smooth"});});
+ $("copyBtn").addEventListener("click",function(){
+  var text="RecycleKit summary — Home audit "+$("auditScore").textContent+", best Sort Line score "+(state.best||0)+", challenge "+state.challenge.length+"/7 days done.";
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){toast("Summary copied.");},function(){toast(text);});}
+  else{toast(text);}
+ });
+ var armed=false;
+ $("eraseBtn").addEventListener("click",function(){
+  if(!armed){armed=true;$("eraseBtn").textContent="Tap again to erase everything";return;}
+  state={best:0,audit:[],challenge:[],seen:true,plays:0};save();
+  renderAudit();renderChallenge();$("statBest").textContent="—";
+  $("eraseBtn").textContent="Erase my saved data";armed=false;toast("Saved data erased.");
+ });
+ $("coachBtn").addEventListener("click",function(){coachStep++;showCoach();});
+ $("coachSkip").addEventListener("click",function(){coachStep=COACH.length;showCoach();});
+ var intro=$("intro");
+ var quick=state.seen;
+ setTimeout(function(){intro.classList.add("hide");if(!state.seen)showCoach();},quick?700:3000);
+ intro.addEventListener("click",function(){intro.classList.add("hide");if(!state.seen)showCoach();});
+}
+document.addEventListener("DOMContentLoaded",init);
+</script>
+</body>
+</html>
