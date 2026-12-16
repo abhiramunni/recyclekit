@@ -404,3 +404,55 @@ function buildBins(){
  var row=$("binRow");row.innerHTML="";
  Object.keys(BINS).forEach(function(k){
   var b=document.createElement("button");
+  b.className="binBtn b-"+k;b.setAttribute("data-bin-btn",k);
+  b.innerHTML=BINS[k].name+"<small>"+BINS[k].sub+"</small>";
+  b.addEventListener("click",function(){answer(k);});
+  row.appendChild(b);
+ });
+}
+var filter="all";
+function renderLookup(){
+ var q=($("search").value||"").toLowerCase();
+ var grid=$("itemGrid");grid.innerHTML="";var shown=0;
+ ITEMS.forEach(function(item){
+  if(filter!=="all"&&item[1]!==filter)return;
+  if(q&&item[0].toLowerCase().indexOf(q)===-1)return;
+  shown++;
+  var d=document.createElement("div");d.className="item";
+  d.innerHTML="<span class='tag' style='background:"+BINS[item[1]].color+"'>"+BINS[item[1]].name+"</span><h3>"+item[0]+"</h3><p class='muted'>"+item[2]+"</p>";
+  grid.appendChild(d);
+ });
+ $("lookupCount").textContent=shown+" of "+ITEMS.length+" items shown.";
+}
+function buildChips(){
+ var wrap=$("filterChips");wrap.innerHTML="";
+ var opts=[["all","All bins"]].concat(Object.keys(BINS).map(function(k){return [k,BINS[k].name];}));
+ opts.forEach(function(o){
+  var b=document.createElement("button");
+  b.className="chip"+(filter===o[0]?" on":"");b.textContent=o[1];b.setAttribute("data-filter",o[0]);
+  b.addEventListener("click",function(){filter=o[0];buildChips();renderLookup();});
+  wrap.appendChild(b);
+ });
+}
+function renderAudit(){
+ var list=$("auditList");list.innerHTML="";
+ AUDIT.forEach(function(a,i){
+  var lab=document.createElement("label");lab.className="check";
+  var cb=document.createElement("input");cb.type="checkbox";cb.checked=state.audit.indexOf(i)>-1;
+  cb.setAttribute("data-audit",i);
+  cb.addEventListener("change",function(){
+   if(cb.checked){if(state.audit.indexOf(i)===-1)state.audit.push(i);}
+   else{state.audit=state.audit.filter(function(x){return x!==i;});}
+   save();renderAuditScore();
+  });
+  var span=document.createElement("span");
+  span.innerHTML="<b>"+a[0]+"</b><small>"+a[1]+"</small>";
+  lab.appendChild(cb);lab.appendChild(span);list.appendChild(lab);
+ });
+ renderAuditScore();
+}
+function renderAuditScore(){
+ var pct=Math.round(state.audit.length/AUDIT.length*100);
+ $("auditScore").textContent=pct+"%";
+ $("statAudit").textContent=pct+"%";
+ $("auditBar").style.width=pct+"%";
