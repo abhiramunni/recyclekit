@@ -50,3 +50,30 @@ section{margin:44px 0}
 .secHead{max-width:720px;margin-bottom:18px}.secHead h2{font-size:clamp(30px,5vw,46px)}
 .secHead p,.muted{color:var(--slate);line-height:1.55}
 .belt{background:#24170d;border-radius:24px;padding:26px;color:#faf3e7;overflow:hidden;position:relative}
+.beltTrack{height:26px;border-radius:8px;margin:18px 0;background:repeating-linear-gradient(90deg,#4a3520 0 34px,#2e2013 34px 68px);animation:beltmove 1.2s linear infinite}
+@keyframes beltmove{to{background-position:68px 0}}
+.itemCard{background:#fffaf0;color:var(--ink);border-radius:20px;padding:26px;text-align:center;max-width:520px;margin:auto;animation:slidein .45s ease both}
+@keyframes slidein{from{transform:translateX(70px);opacity:0}to{transform:none;opacity:1}}
+.itemCard .glyph{font-size:54px;line-height:1}
+.itemCard h3{font-size:32px}
+.binRow{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:20px}
+@media(max-width:760px){.binRow{grid-template-columns:repeat(2,1fr)}}
+.binBtn{border:0;border-radius:16px;padding:18px 8px;color:#fff;font-weight:800;transition:transform .15s}
+.binBtn:hover{transform:translateY(-4px)}
+.binBtn small{display:block;font-weight:600;opacity:.88;margin-top:4px}
+.b-wet{background:var(--sage)}.b-dry{background:var(--gold)}.b-haz{background:var(--red)}.b-ew{background:var(--bronze)}.b-rej{background:#57473a}
+.feedback{min-height:58px;text-align:center;margin-top:16px;font-weight:700;line-height:1.5}
+.progress{height:10px;background:#4a3520;border-radius:9px;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--terra));transition:width .4s}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 16px;font-weight:700}
+.chip.on{background:var(--ink);color:var(--paper)}
+.search{width:100%;padding:15px 18px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.item{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.item h3{font-size:21px}
+.tag{display:inline-block;border-radius:999px;padding:4px 11px;color:#fff;font-size:12px;font-weight:800}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:820px){.split{grid-template-columns:1fr}}
