@@ -356,3 +356,51 @@ try{var saved=JSON.parse(localStorage.getItem(KEY)||"null");if(saved)state=Objec
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
 function $(id){return document.getElementById(id);}
 function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(function(){t.classList.remove("show");},2400);}
+var GLYPHS={wet:"❧",dry:"♻",haz:"⚠",ew:"⌁",rej:"✕"};
+var deck=[],round=0,score=0,streak=0,answered=false;
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function startGame(){
+ deck=shuffle(ITEMS).slice(0,12);round=0;score=0;streak=0;state.plays++;save();showItem();
+}
+function showItem(){
+ answered=false;
+ var item=deck[round];
+ $("roundLabel").textContent="Round "+(round+1)+" of 12";
+ $("scoreLabel").textContent=score;$("streakLabel").textContent=streak;
+ $("itemName").textContent=item[0];
+ $("itemName").setAttribute("data-bin",item[1]);
+ $("itemGlyph").textContent="◐";
+ $("itemHint").textContent="Which bin does this belong in?";
+ $("feedback").textContent="Pick a bin.";
+ $("nextBtn").style.display="none";
+ $("gameProgress").style.width=(round/12*100)+"%";
+ var card=$("itemCard");card.style.animation="none";void card.offsetWidth;card.style.animation="";
+}
+function answer(bin){
+ if(answered)return;answered=true;
+ var item=deck[round],correct=item[1]===bin;
+ if(correct){score+=10+Math.min(streak*2,10);streak++;}else{streak=0;}
+ $("scoreLabel").textContent=score;$("streakLabel").textContent=streak;
+ $("feedback").textContent=(correct?"Correct. ":"Not quite — it goes in "+BINS[item[1]].name+". ")+item[2];
+ $("gameProgress").style.width=((round+1)/12*100)+"%";
+ if(round===11){
+   if(score>state.best){state.best=score;save();}
+   $("statBest").textContent=state.best;
+   $("nextBtn").textContent="See result";
+ }else{$("nextBtn").textContent="Next item";}
+ $("nextBtn").style.display="inline-block";
+}
+function nextItem(){
+ if(round===11){
+   $("itemName").textContent="Sort Line complete";
+   $("itemGlyph").textContent="♻";
+   $("itemHint").textContent="You scored "+score+" points. Best so far: "+state.best+".";
+   $("feedback").textContent=score>=100?"Outstanding sorting — teach someone today.":(score>=60?"Solid sorting. The guides below cover the tricky ones.":"Good start. One more run and it will click.");
+   $("nextBtn").style.display="none";return;
+ }
+ round++;showItem();
+}
+function buildBins(){
+ var row=$("binRow");row.innerHTML="";
+ Object.keys(BINS).forEach(function(k){
+  var b=document.createElement("button");
