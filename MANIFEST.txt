@@ -1,0 +1,14 @@
+RecycleKit — file manifest
+index.html               the whole app (single file)
+recyclekit-hero.webp     AI-generated hero photo (colour-coded bins, morning kitchen)
+recyclekit-flatlay.webp  AI-generated flat-lay photo (sorted recyclables on linen)
+README.md                project readme
+qa-test.js               101-assertion jsdom QA suite
+favicon.svg              bin icon
+404.html                 friendly not-found page
+robots.txt               crawler rules
+sitemap.xml              sitemap
+.nojekyll                serve files as-is on GitHub Pages
+LICENSE                  MIT
+CHANGELOG.md             release notes
+MANIFEST.txt             this file
