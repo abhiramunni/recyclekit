@@ -156,3 +156,60 @@ footer{color:var(--slate);text-align:center;padding:30px 5vw;border-top:1px soli
 </div>
 </section>
 
+<section id="lookup">
+<div class="secHead">
+<div class="eyebrow">Item Lookup</div>
+<h2>Standing over the bin, unsure?</h2>
+<p>Search the item. You get the bin, plus the one prep step that matters — rinse, wrap, or hand it over separately.</p>
+</div>
+<input class="search" id="search" type="search" placeholder="Try: battery, pizza box, diaper, charger…">
+<div class="chips" id="filterChips"></div>
+<div class="grid" id="itemGrid"></div>
+<p class="muted" id="lookupCount"></p>
+</section>
+
+<div class="photoBand">
+<img class="flatImg" src="recyclekit-flatlay.webp" alt="Sorted recyclables laid out on linen" onerror="this.style.display='none'">
+<div class="shade"></div>
+<div class="heroText">
+<div class="eyebrow">The golden rule</div>
+<h2 style="font-size:34px">Clean, dry and separate beats everything.</h2>
+<p>A rinsed bottle is recycled. A bottle full of old milk often is not. Ten seconds of prep is the whole secret.</p>
+</div>
+</div>
+
+<section id="audit">
+<div class="secHead">
+<div class="eyebrow">Home Audit</div>
+<h2>How sorted is your home, really?</h2>
+<p>Tick what is already true at home. Your score saves on this device, so you can watch it climb week by week.</p>
+</div>
+<div class="split">
+<div class="card">
+<h3>The checklist</h3>
+<div id="auditList"></div>
+</div>
+<div class="card">
+<h3>Your score</h3>
+<div class="bigNum" id="auditScore">0%</div>
+<p class="muted" id="auditVerdict"></p>
+<div class="progress" style="background:var(--line)"><i id="auditBar" style="width:0%"></i></div>
+<h3 style="margin-top:24px">Your next easiest win</h3>
+<p class="muted" id="auditNext"></p>
+<button class="btn small" id="copyBtn">Copy my summary</button>
+</div>
+</div>
+</section>
+
+<section id="compost">
+<div class="secHead">
+<div class="eyebrow">Compost Planner</div>
+<h2>Turn wet waste into black gold.</h2>
+<p>Kitchen scraps are roughly half of most homes' waste. Tell RecycleKit your household size and it sizes your compost bin.</p>
+</div>
+<div class="split">
+<div class="card">
+<label class="lab" for="people">People at home: <span id="peopleVal">4</span></label>
+<input type="range" id="people" min="1" max="10" value="4">
+<label class="lab" for="cooking">Home cooking</label>
+<select id="cooking">
