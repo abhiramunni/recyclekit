@@ -456,3 +456,46 @@ function renderAuditScore(){
  $("auditScore").textContent=pct+"%";
  $("statAudit").textContent=pct+"%";
  $("auditBar").style.width=pct+"%";
+ $("auditVerdict").textContent=pct>=80?"A sorted home. Waste workers would thank you.":(pct>=50?"Well on the way — a few habits left.":(pct>0?"Started. Every tick is real progress.":"Tick what is already true to see your score."));
+ var next=null;
+ for(var i=0;i<AUDIT.length;i++){if(state.audit.indexOf(i)===-1){next=AUDIT[i];break;}}
+ $("auditNext").textContent=next?next[0]+" — "+next[1]:"Everything ticked. Teach a neighbour next.";
+}
+function renderChallenge(){
+ var list=$("challengeList");list.innerHTML="";
+ CHALLENGE.forEach(function(c,i){
+  var lab=document.createElement("label");lab.className="check";
+  var cb=document.createElement("input");cb.type="checkbox";cb.checked=state.challenge.indexOf(i)>-1;
+  cb.setAttribute("data-challenge",i);
+  cb.addEventListener("change",function(){
+   if(cb.checked){if(state.challenge.indexOf(i)===-1)state.challenge.push(i);toast("Day done. "+state.challenge.length+" of 7 complete.");}
+   else{state.challenge=state.challenge.filter(function(x){return x!==i;});}
+   save();
+  });
+  var span=document.createElement("span");
+  span.innerHTML="<b>"+c[0]+"</b><small>"+c[1]+"</small>";
+  lab.appendChild(cb);lab.appendChild(span);list.appendChild(lab);
+ });
+}
+function renderGuides(){
+ var list=$("guideList");list.innerHTML="";
+ GUIDES.forEach(function(g){
+  var d=document.createElement("details");
+  d.innerHTML="<summary>"+g[0]+"</summary><p>"+g[1]+"</p>";
+  list.appendChild(d);
+ });
+}
+function renderCompost(){
+ var people=parseInt($("people").value,10);
+ var cook=parseFloat($("cooking").value);
+ var space=$("space").value;
+ $("peopleVal").textContent=people;
+ var wet=people*0.35*cook;
+ var binL=Math.max(10,Math.round(wet*45/5)*5);
+ var brown=Math.round(wet*7*0.6*10)/10;
+ var ready=space==="garden"?"6–8 weeks":"8–10 weeks";
+ $("cWet").textContent=wet.toFixed(1)+" kg";
+ $("cBin").textContent=binL+" L";
+ $("cBrown").textContent=brown+" kg";
+ $("cReady").textContent=ready;
+ var where=space==="balcony"?"A lidded "+binL+" L bin fits a balcony corner; keep it shaded.":(space==="utility"?"A "+binL+" L bin in the utility area keeps smells away from living spaces.":"With garden space, two "+binL+" L bins in rotation work beautifully — one filling, one maturing.");
