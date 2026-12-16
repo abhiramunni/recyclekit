@@ -341,3 +341,18 @@ var CHALLENGE=[
 ["Day 7 — Teach one person","Show a family member or neighbour the Sort Line game."]
 ];
 var GUIDES=[
+["Why is a greasy pizza box not recyclable?","Paper recycling needs clean fibres. Oil and cheese soak in and weaken the whole batch. Tear off any clean part for Dry; the greasy base goes to Reject, or compost it if your composter accepts it."],
+["Batteries and bulbs: why the fuss?","They contain heavy metals and, in the case of lithium batteries, real fire risk in garbage trucks. Keep a small labelled box at home and drop it at a battery or e-waste collection point every few months."],
+["Sanitary waste, done respectfully","Wrap pads and diapers in paper, mark the wrap, and use the Reject bin. This protects waste workers who sort by hand — it is the most important habit in this whole app."],
+["Broken glass without injuries","Wrap pieces thickly in newspaper, tape it shut, and write 'broken glass' on the outside. Reject bin, never loose in a bag."],
+["Plastic numbers, in plain words","Codes 1 (PET bottles) and 2 (HDPE) recycle most easily. Thin films and multi-layer packets (chips, biscuits) usually do not. When unsure: clean and dry to Dry, soiled to Reject."],
+["E-waste drop-offs","Authorised e-waste collectors and many electronics stores accept old phones, chargers and batteries. Always sign out and factory-reset devices first. Never sell data-bearing devices without wiping them."],
+["My compost smells. Help.","Smell means too wet or too many greens. Add dry leaves or cocopeat, mix well, and pause wet scraps for two days. A healthy bin smells like a forest floor."],
+["Do bin colours differ by city?","Yes. Green for wet and blue for dry is common, but societies and cities vary, and reject/hazardous handling differs too. RecycleKit teaches the categories; your local collection rules win on colours and pickup days."]
+];
+var KEY="recyclekit-v1";
+var state={best:0,audit:[],challenge:[],seen:false,plays:0};
+try{var saved=JSON.parse(localStorage.getItem(KEY)||"null");if(saved)state=Object.assign(state,saved);}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+function $(id){return document.getElementById(id);}
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(function(){t.classList.remove("show");},2400);}
