@@ -269,3 +269,40 @@ Bin colours and collection rules vary by city and society. When in doubt, follow
 <b id="coachTitle"></b>
 <p id="coachText" style="line-height:1.55;color:#e8d9bd"></p>
 <button class="btn small" id="coachBtn">Next</button>
+<button class="btn ghost small" id="coachSkip">Skip tour</button>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+var BINS={
+ wet:{name:"Wet",sub:"kitchen & garden",color:"#5c6b4c"},
+ dry:{name:"Dry",sub:"paper, plastic, metal, glass",color:"#c98a2d"},
+ haz:{name:"Hazardous",sub:"batteries, paint, medicine",color:"#9c3b2e"},
+ ew:{name:"E-waste",sub:"phones, chargers, gadgets",color:"#9a6a2f"},
+ rej:{name:"Reject",sub:"sanitary & soiled waste",color:"#57473a"}
+};
+var ITEMS=[
+["Banana peel","wet","Composts beautifully. No plastic sticker, please."],
+["Coffee grounds","wet","Great for compost; the paper filter can go in too."],
+["Eggshells","wet","Crush them first so they break down faster."],
+["Leftover cooked rice","wet","Wet bin. Never pour it down the sink."],
+["Meat and fish bones","wet","Wrap in newspaper so stray animals do not tear the bag."],
+["Garden leaves","wet","Wet bin, or keep dry leaves as compost browns."],
+["Tea leaves","wet","Empty them out of the tea bag if it is plastic-mesh."],
+["Newspaper","dry","Keep it dry — wet paper cannot be recycled."],
+["Cardboard box","dry","Flatten it and remove plastic tape."],
+["Glass bottle","dry","Rinse it. Broken glass is different — see Reject."],
+["Aluminium can","dry","Rinse and crush to save space."],
+["Plastic bottle","dry","Rinse, crush, and put the cap back on."],
+["Steel tin","dry","Rinse out food residue first."],
+["Tetra Pak carton","dry","Rinse and flatten; it is recyclable in most cities."],
+["Old clothes","dry","Donate wearable ones; torn cloth goes to dry waste."],
+["Clean plastic bag","dry","Only if clean and dry. Soiled bags are Reject."],
+["AA batteries","haz","Never in household bins — use a battery drop box."],
+["Paint tin","haz","Let leftover paint dry out; hand the tin over separately."],
+["Expired medicine","haz","Return to a pharmacy take-back if possible. Never flush."],
+["CFL bulb","haz","Contains mercury. Wrap it and hand over separately."],
+["Pesticide can","haz","Empty, do not crush, hand over as hazardous."],
+["Old phone","ew","Wipe your data, then give it to an e-waste collector."],
+["Phone charger","ew","Cables are e-waste, not dry waste."],
+["Earphones","ew","Small but still e-waste."],
